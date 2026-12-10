@@ -1,28 +1,28 @@
-# PReSto Reconstruction Input Standards
+# Presto Reconstruction Input Standards
 
 This document is the authoritative contract for adding a reconstruction method to
-PReSto (the Paleoclimate Reconstruction Storehouse). It covers the **repository
-layout**, the **inputs PReSto provides at run time** (data query + parameters),
+Presto (the Paleoclimate Reconstruction Storehouse). It covers the **repository
+layout**, the **inputs Presto provides at run time** (data query + parameters),
 the **parameter schema** that drives the auto-generated GUI form, and the
 **outputs** your container must produce.
 
 For the step-by-step registration walk-through (registry entry, form folder, pull
 request, promotion), see the companion guide in the server repo:
-[`prestoServer/docs/adding-a-reconstruction.md`](https://github.com/DaveEdge1/prestoServer/blob/master/docs/adding-a-reconstruction.md).
+[`prestoServer/docs/adding-a-reconstruction.md`](https://github.com/paleopresto/prestoServer/blob/master/docs/adding-a-reconstruction.md).
 
 ---
 
 ## Architecture in one paragraph
 
 A reconstruction runs as a **GitHub Actions workflow inside a per-run repository**
-that PReSto creates from your **template repo**. When a user submits, the PReSto
+that Presto creates from your **template repo**. When a user submits, the Presto
 server commits the user's **data query** and **parameters** into that repo; the
 push triggers the workflow, which pulls the proxy data, runs your **container**,
 and publishes results (CSV/NetCDF + figures, optionally to GitHub Pages). The
 server itself does **not** execute the reconstruction — it only gathers inputs and
 dispatches. A method therefore consists of three things:
 
-1. a **template repo** (start from [`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template)),
+1. a **template repo** (start from [`paleopresto/presto-template`](https://github.com/paleopresto/presto-template)),
 2. a **parameter schema + registry entry** in `prestoServer`, and
 3. a **container** that reads the inputs below and writes the outputs below.
 
@@ -31,8 +31,8 @@ dispatches. A method therefore consists of three things:
 ## 1. Repository layout
 
 Create your method's repo with **"Use this template"** from
-[`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template) and
-follow its `ADAPTING.md`. The template already ships the PReSto wiring:
+[`paleopresto/presto-template`](https://github.com/paleopresto/presto-template) and
+follow its `ADAPTING.md`. The template already ships the Presto wiring:
 
 | Path | Purpose |
 |------|---------|
@@ -41,7 +41,7 @@ follow its `ADAPTING.md`. The template already ships the PReSto wiring:
 | `.github/workflows/update-readme.yml` | Regenerates `README.md` from the run |
 | `.github/workflows/release-recon.yml` | Publishes large outputs (e.g. NetCDF) as a Release |
 | `config/user_config.yml` | **Runtime parameters** (see §3) — overwritten by the server on submit |
-| `scripts/lipd_to_input.py` | Converts the LiPD data PReSto provides into your container's input (see §2) |
+| `scripts/lipd_to_input.py` | Converts the LiPD data Presto provides into your container's input (see §2) |
 | `scripts/reconstruct.py` | Your reconstruction entry point |
 | `scripts/outputs_to_netcdf.py`, `make_figures.py`, `generate_readme.py` | Post-processing |
 | `Dockerfile`, `environment.yml` | Your container |
@@ -55,7 +55,7 @@ follow its `ADAPTING.md`. The template already ships the PReSto wiring:
 
 ---
 
-## 2. Inputs PReSto commits at submission
+## 2. Inputs Presto commits at submission
 
 On submit, the server commits the following into the run repo in a **single
 commit** (`query_params.json` is included, which triggers the workflow):
@@ -110,7 +110,7 @@ the server.
 
 There are **two representations** of a method's parameters. Keep them distinct:
 
-- **(a) Editor schema** — the rich YAML that PReSto turns into the "Reconstruction
+- **(a) Editor schema** — the rich YAML that Presto turns into the "Reconstruction
   Parameters" GUI form. It lives in the **server** repo at
   `prestoForm/<handle>/configs.yml` (and `querypathconfigs.yml`), **not** in your
   template. This is what §3.1–§3.4 below specify.
@@ -118,7 +118,7 @@ There are **two representations** of a method's parameters. Keep them distinct:
   key→value (no GUI metadata); **flat or nested** as your container prefers. This is
   what your container actually reads.
 
-PReSto bridges (a)→(b) on submit. If your runtime keys match the form keys, no
+Presto bridges (a)→(b) on submit. If your runtime keys match the form keys, no
 mapping is needed (`configStrategy: passthrough`). Otherwise provide a
 `prestoForm/<handle>/lookup.json` that maps each form key to its runtime key/path
 and pick the matching `configStrategy` (`nested` for nested configs,
@@ -129,7 +129,7 @@ for details.
 
 YAML (`.yml`). Comments are preserved but not shown to GUI users. A complete, live
 example is
-[`prestoForm/holocene_da/configs.yml`](https://github.com/DaveEdge1/prestoServer/blob/master/prestoForm/holocene_da/configs.yml);
+[`prestoForm/holocene_da/configs.yml`](https://github.com/paleopresto/prestoServer/blob/master/prestoForm/holocene_da/configs.yml);
 the rendered form is served at `/editor/querypath?recon=holocene_da`.
 
 ### 3.2 Parameter keys
@@ -238,7 +238,7 @@ Large NetCDFs that exceed GitHub's file limits are published via
 
 ---
 
-## 6. Registering with PReSto
+## 6. Registering with Presto
 
 Adding the method to the platform (so it appears in the picker and query flow) is a
 pull request against `prestoServer`:
@@ -252,4 +252,4 @@ pull request against `prestoServer`:
 New methods ship under **"New methods, in testing"**; promotion to the main
 **Reconstructions** group is a separate, maintainer-approved PR after testing.
 Full instructions:
-[`prestoServer/docs/adding-a-reconstruction.md`](https://github.com/DaveEdge1/prestoServer/blob/master/docs/adding-a-reconstruction.md).
+[`prestoServer/docs/adding-a-reconstruction.md`](https://github.com/paleopresto/prestoServer/blob/master/docs/adding-a-reconstruction.md).

@@ -1,7 +1,7 @@
 {
-    "description": "<p>This is the first public release of the PReSto framework</p>", 
+    "description": "<p>This is the first public release of the Presto framework</p>", 
     "license": "other-open", 
-    "title": "The Paleoclimate Reconstruction Storehouse (PReSto) platform", 
+    "title": "The Paleoclimate Reconstruction Storehouse (Presto) platform", 
     "version": "alpha-release", 
     "upload_type": "software", 
     "publication_date": "2023-08-22", 

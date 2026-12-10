@@ -3,7 +3,7 @@
 
 # Guide for contributors
 
-This repo is intended to serve PReSto contributors. The parameter input standards for presto reconstructions (presto_input_standards) and an example (Holocene_DA_parameters.yml) live here. There are also containerization instructions (containerization_instructions.md) and you will find links to the repositories for two example reconstructions, including Dockerfiles.
+This repo is intended to serve Presto contributors. The parameter input standards for presto reconstructions (presto_input_standards) and an example (Holocene_DA_parameters.yml) live here. There are also containerization instructions (containerization_instructions.md) and you will find links to the repositories for two example reconstructions, including Dockerfiles.
 
 ## Step 1 - Formatting your input paramters
 all parameters for your reconstruction will need to be applied by a single yaml file
@@ -26,6 +26,6 @@ containerizing you code with Docker removes any concern of changing dependencies
 * test your new container by building and running it locally
 * after debugging, push this directory to GitHub ([example](https://github.com/DaveEdge1/temp12k-regional-composites))
 
-If you use PReSto, please cite it as:
+If you use Presto, please cite it as:
 
-Dave Edge, Michael Erb, Nicholas McKay, Feng Zhu, Deborah Khider, Julien Emile-Geay, & Cody Routson. (2023). The Paleoclimate Reconstruction Storehouse (PReSto) platform (alpha-release). Zenodo. https://doi.org/10.5281/zenodo.8274756
+Dave Edge, Michael Erb, Nicholas McKay, Feng Zhu, Deborah Khider, Julien Emile-Geay, & Cody Routson. (2023). The Paleoclimate Reconstruction Storehouse (Presto) platform (alpha-release). Zenodo. https://doi.org/10.5281/zenodo.8274756
